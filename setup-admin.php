@@ -1,0 +1,7 @@
+<?php
+require __DIR__.'/includes/bootstrap.php';
+$count=(int)$pdo->query("SELECT COUNT(*) FROM admins")->fetchColumn();
+if($count>0){http_response_code(403);exit('An administrator already exists. Delete setup-admin.php from your server.');}
+$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){verify_csrf();$username=trim((string)($_POST['username']??''));$password=(string)($_POST['password']??'');if(strlen($username)<4)$error='Username must be at least 4 characters.';elseif(strlen($password)<12)$error='Password must be at least 12 characters.';else{$stmt=$pdo->prepare("INSERT INTO admins(username,password_hash) VALUES(?,?)");$stmt->execute([$username,password_hash($password,PASSWORD_DEFAULT)]);echo '<h1>Administrator created</h1><p>Now delete setup-admin.php from your server, then <a href="admin/login.php">sign in</a>.</p>';exit;}}
+?><!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Create administrator</title><link rel="stylesheet" href="assets/style.css"></head><body class="admin-body"><div class="login-card"><h1>Create your admin account</h1><p>Use this page once to create your private login.</p><?php if($error):?><div class="error-box"><?=e($error)?></div><?php endif;?><form method="post"><?=csrf_field()?><label>Username<input name="username" required minlength="4"></label><label>Password<input type="password" name="password" required minlength="12"></label><button class="button button-full">Create administrator</button></form></div></body></html>

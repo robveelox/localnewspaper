@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /setup-admin.php
+Sitemap: https://eastbourneupdates.co.uk/sitemap.php

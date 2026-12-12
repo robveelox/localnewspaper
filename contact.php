@@ -1,0 +1,3 @@
+<?php require __DIR__.'/includes/bootstrap.php'; $pageTitle='Contact'; require __DIR__.'/includes/header.php'; ?>
+<div class="wrap narrow-page"><span class="eyebrow">CONTACT</span><h1>Get in touch</h1><p class="intro">Have a question, correction or general enquiry? We'd like to hear from you.</p><div class="contact-panel"><h2>Story suggestions</h2><p>For local news tips, community events and story ideas, use our <a href="<?= e(site_url('submit-story.php')) ?>">story submission form</a>.</p><h2>Corrections and editorial enquiries</h2><p>Please include the article URL and details of the information you believe needs correcting. Contact details can be added to the site's configuration before launch.</p></div></div>
+<?php require __DIR__.'/includes/footer.php'; ?>

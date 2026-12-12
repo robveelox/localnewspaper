@@ -36,7 +36,7 @@ require __DIR__ . '/includes/header.php';
 
  <?php if ($latest): ?>
  <section class="latest-section">
-  <div class="latest-heading"><div><span class="section-kicker">FRESH FROM THE TOWN</span><h2>Latest stories</h2></div><form class="home-search" action="<?= e(site_url('search.php')) ?>"><input type="search" name="q" placeholder="Search stories" aria-label="Search stories"><button type="submit" aria-label="Search">⌕</button></form></div>
+  <div class="latest-heading"><div><span class="section-kicker">FRESH FROM THE TOWN</span><h2>Latest stories</h2></div><form class="home-search" action="<?= e(site_url('search')) ?>"><input type="search" name="q" placeholder="Search stories" aria-label="Search stories"><button type="submit" aria-label="Search">⌕</button></form></div>
   <div class="latest-grid">
    <?php foreach ($latest as $story): ?>
     <article class="latest-card">

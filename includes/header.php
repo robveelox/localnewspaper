@@ -10,7 +10,7 @@ $metaDescription = $metaDescription ?? 'Independent local news, community storie
 <title><?= e($pageTitle) ?> | <?= e(setting('name')) ?></title>
 <meta name="description" content="<?= e($metaDescription) ?>">
 <meta name="theme-color" content="#102b49">
-<link rel="canonical" href="<?= e(site_url(ltrim($_SERVER['REQUEST_URI'] ?? '/', '/'))) ?>">
+<link rel="canonical" href="<?= e(site_url(trim(parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/', '/'))) ?>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,600;6..72,700&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@ $metaDescription = $metaDescription ?? 'Independent local news, community storie
       <?php foreach ($pdo->query("SELECT name,slug FROM categories ORDER BY sort_order")->fetchAll() as $navCat): ?>
       <a href="<?= e(site_url('category/' . $navCat['slug'])) ?>"><?= e($navCat['name']) ?></a>
       <?php endforeach; ?>
-      <a class="nav-submit" href="<?= e(site_url('submit-story.php')) ?>">Send us a story</a>
+      <a class="nav-submit" href="<?= e(site_url('submit-story')) ?>">Send us a story</a>
     </nav>
   </div>
 </header>

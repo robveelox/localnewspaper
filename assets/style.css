@@ -314,3 +314,52 @@ h1,h2,h3,h4,h5,h6,p,a,span,small,strong,b,label,li,summary,td,th{font-family:inh
   .site-header .main-nav>a:not(.nav-submit).is-active{background:#f1f4f7;border-left:3px solid var(--gold);padding-left:9px}
   .site-header .main-nav .nav-submit{justify-content:space-between;min-height:46px;margin:8px 0 0;padding:0 14px}
 }
+
+/* Site-wide page geometry: consistent content width and vertical rhythm. */
+:root{--page-width:1160px;--page-gutter:22px;--page-top-space:42px;--page-bottom-space:70px}
+main{display:block;width:100%;}
+main>.content-wrap,
+main>.home-wrap,
+main>.narrow-page,
+main>.article-wrap,
+main>.whats-on-page,
+main>.listing-page{
+  width:min(var(--page-width),calc(100% - (var(--page-gutter) * 2)));
+  max-width:var(--page-width);
+  margin-left:auto;
+  margin-right:auto;
+  padding-top:var(--page-top-space);
+  padding-bottom:var(--page-bottom-space);
+}
+/* These page templates previously used narrower independent outer widths. */
+main>.narrow-page{max-width:var(--page-width)}
+main>.article-wrap{max-width:var(--page-width);padding-top:0}
+main>.article-wrap .breadcrumbs{padding:var(--page-top-space) 0 18px}
+main>.article-wrap .article{width:100%;max-width:none;margin:0}
+main>.article-wrap .article-header,
+main>.article-wrap .article-hero,
+main>.article-wrap .article-content,
+main>.article-wrap .article-end{width:100%;max-width:none;margin-left:0;margin-right:0}
+main>.article-wrap .article-header h1,
+main>.article-wrap .article-summary{width:100%;max-width:none}
+main>.home-wrap{padding-top:var(--page-top-space);padding-bottom:var(--page-bottom-space)}
+main>.whats-on-page{padding-top:var(--page-top-space);padding-bottom:var(--page-bottom-space)}
+/* Consistent breathing room before the footer on short as well as long pages. */
+main{padding-bottom:0}
+main>.content-wrap:last-child,
+main>.home-wrap:last-child,
+main>.narrow-page:last-child,
+main>.article-wrap:last-child,
+main>.whats-on-page:last-child,
+main>.listing-page:last-child{margin-bottom:0}
+@media(max-width:760px){
+  :root{--page-gutter:16px;--page-top-space:28px;--page-bottom-space:48px}
+  main>.content-wrap,
+  main>.home-wrap,
+  main>.narrow-page,
+  main>.article-wrap,
+  main>.whats-on-page,
+  main>.listing-page{width:calc(100% - 32px);padding-top:var(--page-top-space);padding-bottom:var(--page-bottom-space)}
+  main>.article-wrap{padding-top:0}
+  main>.article-wrap .breadcrumbs{padding-top:var(--page-top-space)}
+}

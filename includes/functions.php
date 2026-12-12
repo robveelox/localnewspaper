@@ -36,6 +36,26 @@ function published_articles(PDO $pdo, int $limit = 10): array {
 }
 function article_url(array $article): string { return site_url('article/' . (int)$article['id'] . '/' . $article['slug']); }
 function format_date(?string $date): string { return $date ? date('j F Y', strtotime($date)) : ''; }
+
+function sanitize_article_html(string $html): string {
+    // Remove active-content elements and their contents before applying the allow-list.
+    $html = preg_replace('~<(script|style|iframe|object|embed|svg|math)\b[^>]*>.*?</\1\s*>~is', '', $html) ?? '';
+    $allowed = '<p><br><h2><h3><strong><b><em><i><u><ol><ul><li><blockquote><a>';
+    $html = strip_tags($html, $allowed);
+    // Links are the only elements allowed to retain an attribute, and only safe URL schemes.
+    $html = preg_replace_callback('~<a\b([^>]*)>~i', static function ($match) {
+        $href = '';
+        if (preg_match('~\bhref\s*=\s*(["\'])(.*?)\1~is', $match[1], $urlMatch)) {
+            $candidate = html_entity_decode(trim($urlMatch[2]), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            if (preg_match('~^(https?://|mailto:|/|#)~i', $candidate)) $href = $candidate;
+        }
+        return $href !== '' ? '<a href="'.htmlspecialchars($href, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8').'" rel="nofollow noopener">' : '<a>';
+    }, $html) ?? '';
+    // Remove all attributes from the remaining formatting tags.
+    $html = preg_replace('~<(p|br|h2|h3|strong|b|em|i|u|ol|ul|li|blockquote)\b[^>]*>~i', '<$1>', $html) ?? '';
+    return trim($html);
+}
+
 function upload_image(array $file): ?string {
     if (($file['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) return null;
     if ($file['error'] !== UPLOAD_ERR_OK) throw new RuntimeException('The image could not be uploaded.');

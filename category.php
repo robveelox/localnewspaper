@@ -46,13 +46,13 @@ if ($slug === 'whats-on') {
       </div>
       <div class="week-strip" aria-label="The next seven days">
         <?php for ($day=0; $day<7; $day++): $date=$today->modify('+' . $day . ' days'); ?>
-          <a class="week-day<?= $day===0 ? ' is-today' : '' ?>" href="#day-<?= $day ?>"><span><?= e(strtoupper($date->format('D'))) ?></span><strong><?= e($date->format('j')) ?></strong><small><?= e($date->format('M')) ?></small></a>
+          <button class="week-day<?= $day===0 ? ' is-selected is-today' : '' ?>" type="button" data-day-select="<?= $day ?>" aria-controls="day-<?= $day ?>" aria-pressed="<?= $day===0 ? 'true' : 'false' ?>"><span><?= e(strtoupper($date->format('D'))) ?></span><strong><?= e($date->format('j')) ?></strong><small><?= e($date->format('M')) ?></small></button>
         <?php endfor; ?>
       </div>
       <div class="demo-notice"><strong>DESIGN PREVIEW</strong><span>All events shown are fictional examples to demonstrate the layout. They are not confirmed real events.</span></div>
-      <div class="event-days">
+      <div class="event-days" aria-live="polite">
         <?php for ($day=0; $day<7; $day++): $date=$today->modify('+' . $day . ' days'); $events=$demoEvents[$day] ?? []; ?>
-          <section class="event-day" id="day-<?= $day ?>">
+          <section class="event-day" id="day-<?= $day ?>" data-day-panel="<?= $day ?>"<?= $day===0 ? '' : ' hidden' ?>>
             <div class="event-date"><span><?= e(strtoupper($date->format('l'))) ?></span><strong><?= e($date->format('j')) ?></strong><small><?= e($date->format('F')) ?></small></div>
             <div class="event-list">
               <?php if ($events): foreach ($events as $event): ?>
@@ -78,6 +78,25 @@ if ($slug === 'whats-on') {
         </div>
       </section>
     </div>
+    <script>
+    (() => {
+      const dayButtons = document.querySelectorAll('[data-day-select]');
+      const dayPanels = document.querySelectorAll('[data-day-panel]');
+      dayButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+          const selectedDay = button.dataset.daySelect;
+          dayButtons.forEach((item) => {
+            const active = item === button;
+            item.classList.toggle('is-selected', active);
+            item.setAttribute('aria-pressed', active ? 'true' : 'false');
+          });
+          dayPanels.forEach((panel) => {
+            panel.hidden = panel.dataset.dayPanel !== selectedDay;
+          });
+        });
+      });
+    })();
+    </script>
     <?php require __DIR__.'/includes/footer.php'; return; }
 ?>
 <div class="wrap content-wrap listing-page"><div class="section-heading"><div><span class="eyebrow">EASTBOURNE UPDATES</span><h1><?= e($category['name']) ?></h1><p><?= e($category['description']) ?></p></div></div>

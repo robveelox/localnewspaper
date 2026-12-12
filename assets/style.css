@@ -104,13 +104,15 @@ body{background:linear-gradient(180deg,#fff 0%,#fff 72%,#f8f9fb 100%)}
 .week-range span{display:block;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:.17em}
 .week-range strong{display:block;font:700 22px var(--serif);margin-top:3px}
 .week-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:30px 0 22px}
-.week-day{min-height:116px;padding:14px 8px;background:#f4f6f8;border:1px solid #e5e9ed;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .2s,background .2s,border-color .2s}
+.week-day{appearance:none;width:100%;font:inherit;cursor:pointer;min-height:116px;padding:14px 8px;background:#f4f6f8;border:1px solid #e5e9ed;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:transform .2s,background .2s,border-color .2s}
 .week-day:hover{transform:translateY(-3px);background:#fff;border-color:var(--gold)}
 .week-day span{font-size:10px;font-weight:800;letter-spacing:.12em;color:#74808d}
 .week-day strong{font:700 clamp(31px,4vw,43px)/1 var(--serif);color:var(--navy);margin:7px 0 4px}
 .week-day small{font-size:11px;color:#788492}
-.week-day.is-today{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(16,43,73,.15)}
-.week-day.is-today span,.week-day.is-today small{color:#dce5ee}.week-day.is-today strong{color:var(--gold)}
+.week-day.is-today,.week-day.is-selected{background:var(--navy);border-color:var(--navy);box-shadow:0 8px 20px rgba(16,43,73,.15)}
+.week-day.is-today span,.week-day.is-today small,.week-day.is-selected span,.week-day.is-selected small{color:#dce5ee}.week-day.is-today strong,.week-day.is-selected strong{color:var(--gold)}
+.week-day:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.event-day[hidden]{display:none!important}
 .demo-notice{display:flex;gap:13px;align-items:center;padding:12px 16px;background:#fff8e8;border-left:3px solid var(--gold);color:#67542e;font-size:12px;margin:0 0 28px}
 .demo-notice strong{font-size:9px;letter-spacing:.13em;white-space:nowrap}
 .event-days{border-top:1px solid var(--line)}

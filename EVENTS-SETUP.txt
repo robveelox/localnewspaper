@@ -1,0 +1,32 @@
+EASTBOURNE UPDATES — EVENTS CALENDAR SETUP
+
+EXISTING WEBSITE / DATABASE
+1. Back up your database first.
+2. Open phpMyAdmin in DirectAdmin and select the existing Eastbourne Updates database.
+3. Choose Import and import events-migration.sql from this package.
+   This creates the events table and inserts clearly marked fictional sample events.
+4. Upload the PHP and CSS files, keeping the folder structure shown in the ZIP:
+   category.php                 -> public_html/category.php
+   assets/style.css             -> public_html/assets/style.css
+   admin/index.php              -> public_html/admin/index.php
+   admin/events.php             -> public_html/admin/events.php
+   admin/event-edit.php         -> public_html/admin/event-edit.php
+5. Sign in to the admin area and choose Manage events.
+
+NEW WEBSITE INSTALLATION
+Use the updated install.sql instead of the old install.sql. It now includes the
+calendar table and the same clearly marked demonstration events. Do not import
+both install.sql and events-migration.sql into an existing installation unless
+you specifically intend to seed the demo events again.
+
+DEMONSTRATION EVENTS
+The sample listings are fictional. They are marked SAMPLE on the public calendar
+and DEMO in the admin area. You can edit them, change them to drafts, or delete
+them when you are ready to publish real events.
+
+ADMIN FEATURES
+- Add, edit, publish, unpublish (draft), cancel and delete events.
+- Set date, start/end time, event type, venue, area, description, entry details,
+  additional information, booking URL and organiser.
+- Only published future events appear publicly.
+- The What’s On page reads its listings from the events database table.

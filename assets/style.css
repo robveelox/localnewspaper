@@ -396,3 +396,7 @@ main > .narrow-page{
     max-width:none;
   }
 }
+
+/* Keep every selected What's On day panel in the same layout as today's panel. */
+.event-day{display:block}
+.event-day[hidden]{display:none!important}

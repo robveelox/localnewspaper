@@ -382,3 +382,17 @@ main > .content-wrap.listing-page > .section-heading:first-child{margin-top:0}
     padding-bottom:var(--page-bottom-space);
   }
 }
+
+/* Standalone information and form pages: centred 80% reading container. */
+main > .narrow-page{
+  width:80%;
+  max-width:928px;
+  margin-left:auto;
+  margin-right:auto;
+}
+@media(max-width:760px){
+  main > .narrow-page{
+    width:calc(100% - 32px);
+    max-width:none;
+  }
+}

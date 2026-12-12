@@ -12,5 +12,6 @@ require __DIR__ . '/includes/header.php';
 <article class="article"><header class="article-header"><span class="eyebrow gold-text"><?= e($article['category_name'] ?: 'Local News') ?></span><h1><?= e($article['title']) ?></h1><p class="article-summary"><?= e($article['summary']) ?></p><div class="story-meta">Published <?= e(format_date($article['published_at'])) ?> <span>·</span> Eastbourne Updates</div></header>
 <?php if ($article['image']): ?><figure class="article-hero"><img src="<?= e(site_url($article['image'])) ?>" alt="<?= e($article['image_alt'] ?: $article['title']) ?>"></figure><?php endif; ?>
 <div class="article-content"><?= nl2br(e($article['body'])) ?></div>
-<div class="article-end"><span>Eastbourne Updates</span><p>Independent local news for Eastbourne.</p></div></article></div>
+<?php $authorName = setting('author') ?: 'Rob Schofield'; $authorRole = setting('author_role') ?: 'Founder & Editor'; ?>
+<div class="article-end"><div class="article-byline"><span class="article-byline-mark">EU</span><div><strong><?= e($authorName) ?></strong><small><?= e($authorRole) ?></small></div></div><p>Independent local news for Eastbourne.</p></div></article></div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

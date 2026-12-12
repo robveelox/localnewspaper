@@ -23,3 +23,16 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
  start();
 });
+
+// Gentle on-scroll entrances for editorial content.
+document.addEventListener('DOMContentLoaded',()=>{
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const targets=document.querySelectorAll('.latest-heading,.latest-card,.narrow-page,.article-header,.article-hero,.article-content,.article-end,.site-footer');
+ if(!('IntersectionObserver' in window)){return;}
+ const observer=new IntersectionObserver((entries,obs)=>{
+  entries.forEach(entry=>{
+   if(entry.isIntersecting){entry.target.classList.add('is-visible');obs.unobserve(entry.target);}
+  });
+ },{threshold:.12,rootMargin:'0px 0px -35px 0px'});
+ targets.forEach(target=>{target.classList.add('js-reveal');observer.observe(target);});
+});

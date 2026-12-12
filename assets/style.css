@@ -484,3 +484,15 @@ main > .content-wrap.listing-page .card-body .story-meta{
   main > .content-wrap.listing-page .card-body h3{font-size:15px}
   main > .content-wrap.listing-page .card-body p{font-size:11px}
 }
+
+/* Clear visual separation between the masthead and the page canvas. */
+.site-header{
+  background:#f3f6f9!important;
+  border-bottom:2px solid var(--gold)!important;
+  box-shadow:none!important;
+}
+.site-header:hover{box-shadow:none!important}
+@media(max-width:760px){
+  .site-header{background:#f3f6f9!important}
+  .site-header .main-nav{background:#f3f6f9!important;border-top:1px solid #e4eaf0;border-bottom:0;box-shadow:0 12px 24px rgba(16,43,73,.10)}
+}

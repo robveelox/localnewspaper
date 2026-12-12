@@ -1,23 +1,53 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
-$articles = published_articles($pdo, 13);
-$featured = $articles[0] ?? null;
-$rest = array_slice($articles, 1);
-$pageTitle = 'Local news and community updates';
+$articles = published_articles($pdo, 16);
+$slides = array_slice($articles, 0, min(4, count($articles)));
+$latest = array_slice($articles, count($slides));
+$pageTitle = 'Latest local news';
+$metaDescription = 'The latest news and stories from across Eastbourne.';
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="hero-band"><div class="wrap hero-copy"><span class="eyebrow">YOUR TOWN. YOUR STORIES.</span><h1>Eastbourne, <em>up to date.</em></h1><p>Local news, community stories and the things happening around our town.</p></div></section>
-<div class="wrap content-wrap">
- <?php if ($featured): ?>
- <section class="lead-story">
-  <a class="lead-image" href="<?= e(article_url($featured)) ?>"><?php if ($featured['image']): ?><img src="<?= e(site_url($featured['image'])) ?>" alt="<?= e($featured['image_alt'] ?: $featured['title']) ?>"><?php else: ?><div class="image-placeholder">EASTBOURNE UPDATES</div><?php endif; ?></a>
-  <div class="lead-copy"><span class="eyebrow gold-text"><?= e($featured['category_name'] ?: 'Local News') ?></span><h2><a href="<?= e(article_url($featured)) ?>"><?= e($featured['title']) ?></a></h2><p><?= e($featured['summary']) ?></p><div class="story-meta"><?= e(format_date($featured['published_at'])) ?> <span>·</span> Eastbourne</div><a class="text-link" href="<?= e(article_url($featured)) ?>">Read the story <span>→</span></a></div>
+<div class="home-wrap">
+ <?php if ($slides): ?>
+ <section class="top-stories" aria-label="Top stories">
+  <div class="top-stories-bar"><span>TOP STORIES</span><span class="top-stories-line"></span><span class="top-stories-place">EASTBOURNE</span></div>
+  <div class="story-slider" data-slider>
+   <?php foreach ($slides as $i => $story): ?>
+    <article class="slide<?= $i === 0 ? ' is-active' : '' ?>" data-slide="<?= $i ?>" aria-hidden="<?= $i === 0 ? 'false' : 'true' ?>">
+     <a class="slide-image" href="<?= e(article_url($story)) ?>" tabindex="<?= $i === 0 ? '0' : '-1' ?>">
+      <?php if ($story['image']): ?><img src="<?= e(site_url($story['image'])) ?>" alt="<?= e($story['image_alt'] ?: $story['title']) ?>"><?php else: ?><div class="image-placeholder">EASTBOURNE</div><?php endif; ?>
+     </a>
+     <div class="slide-shade"></div>
+     <div class="slide-copy"><span class="slide-category"><?= e($story['category_name'] ?: 'Local News') ?></span><h1><a href="<?= e(article_url($story)) ?>"><?= e($story['title']) ?></a></h1>
+      <?php if (!empty($story['summary'])): ?><p><?= e($story['summary']) ?></p><?php endif; ?>
+      <div class="slide-meta"><?= e(format_date($story['published_at'])) ?> <span>•</span> Eastbourne</div>
+      <a class="slide-read" href="<?= e(article_url($story)) ?>">Read story <span>↗</span></a>
+     </div>
+    </article>
+   <?php endforeach; ?>
+   <?php if (count($slides) > 1): ?>
+    <div class="slider-controls"><button type="button" class="slider-arrow slider-prev" aria-label="Previous story">←</button><div class="slider-dots" aria-label="Choose a top story"><?php foreach ($slides as $i => $story): ?><button type="button" class="slider-dot<?= $i === 0 ? ' is-active' : '' ?>" data-go="<?= $i ?>" aria-label="Show story <?= $i + 1 ?>" aria-current="<?= $i === 0 ? 'true' : 'false' ?>"></button><?php endforeach; ?></div><button type="button" class="slider-arrow slider-next" aria-label="Next story">→</button></div>
+   <?php endif; ?>
+  </div>
  </section>
  <?php else: ?>
- <section class="empty-welcome"><span class="eyebrow gold-text">WELCOME TO EASTBOURNE UPDATES</span><h2>Stories from the town we call home.</h2><p>We're getting ready to share local news, community updates and useful information from across Eastbourne.</p><p class="muted">The latest stories will appear here once published.</p></section>
+ <section class="empty-home"><span class="empty-kicker">EASTBOURNE</span><h1>Local stories, coming into focus.</h1><p>Check back soon for the latest updates from around town.</p></section>
  <?php endif; ?>
- <section class="section-heading"><div><span class="eyebrow">WHAT'S HAPPENING</span><h2>Latest updates</h2></div><form class="search-form" action="<?= e(site_url('search.php')) ?>"><input type="search" name="q" placeholder="Search Eastbourne news" aria-label="Search"><button aria-label="Search">⌕</button></form></section>
- <?php if ($rest): ?><div class="story-grid"><?php foreach ($rest as $story): ?><article class="story-card"><a class="card-image" href="<?= e(article_url($story)) ?>"><?php if ($story['image']): ?><img src="<?= e(site_url($story['image'])) ?>" alt="<?= e($story['image_alt'] ?: $story['title']) ?>"><?php else: ?><div class="image-placeholder small">EASTBOURNE</div><?php endif; ?></a><div class="card-body"><span class="eyebrow gold-text"><?= e($story['category_name'] ?: 'Local News') ?></span><h3><a href="<?= e(article_url($story)) ?>"><?= e($story['title']) ?></a></h3><p><?= e($story['summary']) ?></p><div class="story-meta"><?= e(format_date($story['published_at'])) ?></div></div></article><?php endforeach; ?></div><?php elseif (!$featured): ?><div class="notice">There are no published stories just yet. Please check back soon.</div><?php endif; ?>
- <section class="town-cta"><div><span class="eyebrow">HAVE A STORY?</span><h2>Something happening in Eastbourne?</h2><p>Tell us about a local story, community project or event we should know about.</p></div><a class="button button-light" href="<?= e(site_url('submit-story.php')) ?>">Send us a story</a></section>
+
+ <?php if ($latest): ?>
+ <section class="latest-section">
+  <div class="latest-heading"><div><span class="section-kicker">FRESH FROM THE TOWN</span><h2>Latest stories</h2></div><form class="home-search" action="<?= e(site_url('search.php')) ?>"><input type="search" name="q" placeholder="Search stories" aria-label="Search stories"><button type="submit" aria-label="Search">⌕</button></form></div>
+  <div class="latest-grid">
+   <?php foreach ($latest as $story): ?>
+    <article class="latest-card">
+     <a class="latest-image" href="<?= e(article_url($story)) ?>"><?php if ($story['image']): ?><img src="<?= e(site_url($story['image'])) ?>" alt="<?= e($story['image_alt'] ?: $story['title']) ?>"><?php else: ?><div class="image-placeholder small">EASTBOURNE</div><?php endif; ?></a>
+     <div class="latest-card-copy"><span class="latest-category"><?= e($story['category_name'] ?: 'Local News') ?></span><h3><a href="<?= e(article_url($story)) ?>"><?= e($story['title']) ?></a></h3><?php if (!empty($story['summary'])): ?><p><?= e($story['summary']) ?></p><?php endif; ?><time class="latest-date" datetime="<?= e(date('c', strtotime($story['published_at']))) ?>"><?= e(format_date($story['published_at'])) ?></time></div>
+    </article>
+   <?php endforeach; ?>
+  </div>
+ </section>
+ <?php elseif ($slides): ?>
+ <section class="latest-section latest-empty"><div class="latest-heading"><div><span class="section-kicker">MORE FROM EASTBOURNE</span><h2>Latest stories</h2></div></div><p>You're all caught up. More local stories coming soon.</p></section>
+ <?php endif; ?>
 </div>
 <?php require __DIR__ . '/includes/footer.php'; ?>

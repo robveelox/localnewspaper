@@ -46,7 +46,4 @@ CREATE TABLE IF NOT EXISTS story_submissions (
 INSERT IGNORE INTO categories (name, slug, description, sort_order) VALUES
 ('Local News','local-news','The latest news and developments from across Eastbourne.',1),
 ('Community','community','People, groups, charities and initiatives making a difference.',2),
-('Council & Planning','council-planning','Local decisions, planning applications and public services.',3),
-('Business','business','Independent businesses, openings and local economy stories.',4),
-('Roads & Transport','roads-transport','Travel information, roadworks and transport updates.',5),
 ('What’s On','whats-on','Events, activities and things happening in Eastbourne.',6);

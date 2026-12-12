@@ -496,3 +496,30 @@ main > .content-wrap.listing-page .card-body .story-meta{
   .site-header{background:#f3f6f9!important}
   .site-header .main-nav{background:#f3f6f9!important;border-top:1px solid #e4eaf0;border-bottom:0;box-shadow:0 12px 24px rgba(16,43,73,.10)}
 }
+
+/* Premium masthead finish: clear separation through tone and depth, not a divider. */
+:root{--paper:#f7f9fc}
+body{background:var(--paper)}
+.site-header{
+  position:relative;
+  z-index:19;
+  background:#fff!important;
+  border:0!important;
+  box-shadow:0 8px 26px rgba(16,43,73,.075),0 2px 6px rgba(16,43,73,.035)!important;
+}
+.site-header:after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;height:1px;
+  background:linear-gradient(90deg,rgba(213,173,85,0),rgba(213,173,85,.42) 18%,rgba(16,43,73,.07) 50%,rgba(213,173,85,.42) 82%,rgba(213,173,85,0));
+  pointer-events:none;
+}
+.site-header:hover{box-shadow:0 8px 26px rgba(16,43,73,.075),0 2px 6px rgba(16,43,73,.035)!important}
+.header-inner{min-height:92px}
+.main-nav>a:not(.nav-submit):hover{background:#f6f8fb}
+.main-nav>a:not(.nav-submit).is-active{background:#f0f4f8}
+@media(max-width:760px){
+  .header-inner{min-height:72px}
+  .main-nav{background:#fff!important;border:0!important;border-top:1px solid #edf1f5!important;box-shadow:0 16px 30px rgba(16,43,73,.13)!important}
+  .site-header:after{height:1px}
+}

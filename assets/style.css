@@ -130,3 +130,73 @@ body{background:linear-gradient(180deg,#fff 0%,#fff 72%,#f8f9fb 100%)}
 .no-events{padding:20px 22px;background:#f7f8f9;color:#7b8793;font-size:13px;border:1px dashed #dce2e7}
 @media(max-width:650px){.whats-on-page{padding-top:35px}.whats-on-heading{align-items:flex-start;flex-direction:column;gap:18px}.week-range{min-width:0;padding:12px 16px}.week-strip{gap:5px}.week-day{min-height:91px;padding:9px 2px}.week-day span{font-size:8px}.week-day strong{font-size:30px}.week-day small{font-size:10px}.event-day{grid-template-columns:66px minmax(0,1fr);gap:13px;padding:20px 0}.event-date strong{font-size:42px}.event-date span{font-size:8px;letter-spacing:.08em}.event-card{grid-template-columns:1fr 20px;gap:5px 10px;padding:14px}.event-time{grid-column:1;font-size:11px}.event-info{grid-column:1}.event-info h2{font-size:19px}.event-arrow{grid-column:2;grid-row:1/3}.demo-notice{align-items:flex-start;flex-direction:column;gap:3px}}
 @media(prefers-reduced-motion:reduce){.week-day,.event-card{transition:none}}
+
+/* Refined Eastbourne Updates wordmark — typography rather than a boxed monogram. */
+.brand{gap:0;letter-spacing:.035em}
+.brand-words{display:flex;flex-direction:column;align-items:flex-start;line-height:.94}
+.brand-name{font:700 20px/1 var(--sans);letter-spacing:.115em;color:var(--navy)}
+.brand-second{display:flex;align-items:center;gap:9px;margin-top:5px;font:700 20px/1 var(--sans);letter-spacing:.19em;color:var(--navy)}
+.brand-rule{display:inline-block;width:34px;height:3px;background:var(--gold);position:relative}
+.brand-rule:after{content:"";position:absolute;right:0;top:5px;width:21px;height:1px;background:var(--gold)}
+.brand-words small{font-size:8px;letter-spacing:.19em;margin-top:11px;color:#7c8792;font-weight:700}
+.footer-brand{display:inline-flex;flex-wrap:wrap;gap:5px;font-size:17px;letter-spacing:.09em}
+.footer-brand b{color:var(--gold)}
+.article-byline-rule{width:35px;height:3px;flex:0 0 35px;background:var(--gold);position:relative}
+.article-byline-rule:after{content:"";position:absolute;left:0;top:6px;width:23px;height:1px;background:var(--gold)}
+
+/* Expandable event cards */
+.event-card{display:block;padding:0;overflow:hidden}
+.event-card:hover{transform:translateY(-1px)}
+.event-summary{list-style:none;display:grid;grid-template-columns:105px minmax(0,1fr) 24px;align-items:center;gap:18px;padding:17px 19px;cursor:pointer}
+.event-summary::-webkit-details-marker,.future-event summary::-webkit-details-marker{display:none}
+.event-summary:focus-visible,.future-event summary:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.event-info{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.event-title{font:700 22px/1.18 var(--serif);color:var(--navy);margin:4px 0 5px}
+.event-place{font-size:12px;color:var(--muted)}
+.event-arrow,.future-toggle{font-size:25px;line-height:1;color:var(--gold-dark);text-align:center;transition:transform .25s ease}
+.event-card[open]{border-color:#d6bd80;box-shadow:0 10px 28px rgba(16,43,73,.08)}
+.event-card[open] .event-arrow,.future-event[open] .future-toggle{transform:rotate(45deg)}
+.event-details{padding:0 62px 20px 142px;border-top:1px solid #edf0f2;animation:event-reveal .22s ease both}
+.event-details>p,.future-details p{margin:15px 0;color:#586575;font-size:13px;line-height:1.7}
+.event-detail-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:12px 0;border-top:1px solid #edf0f2;border-bottom:1px solid #edf0f2}
+.event-detail-meta span{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#526171}
+.event-detail-meta b,.future-details b{font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-dark)}
+.event-details .event-extra{font-size:11px;color:#89939d;margin-bottom:0}
+.coming-up-section{margin-top:62px;padding-top:38px;border-top:2px solid var(--navy)}
+.coming-up-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}
+.coming-up-heading h2{font-size:clamp(30px,4vw,40px);color:var(--navy);margin:7px 0}
+.coming-up-heading p{font-size:13px;color:var(--muted);margin:0}
+.coming-up-note{font-size:9px;font-weight:800;letter-spacing:.13em;color:#8b7547;border:1px solid #e7dfce;padding:8px 10px;white-space:nowrap}
+.future-event-list{border-top:1px solid var(--line)}
+.future-event{background:#fff;border-bottom:1px solid var(--line)}
+.future-event summary{display:grid;grid-template-columns:62px minmax(0,1fr) 24px;align-items:center;gap:17px;padding:15px 17px;cursor:pointer;list-style:none;transition:background .2s}
+.future-event summary:hover{background:#faf9f6}
+.future-date{width:52px;height:54px;background:#f2f4f6;display:flex;flex-direction:column;align-items:center;justify-content:center;border-bottom:2px solid var(--gold)}
+.future-date b{font:700 24px/.95 var(--serif);color:var(--navy)}
+.future-date small{font-size:9px;letter-spacing:.1em;color:#778391;margin-top:3px}
+.future-main{display:flex;flex-direction:column;min-width:0}
+.future-main small{font-size:9px;letter-spacing:.11em;font-weight:800;color:var(--gold-dark)}
+.future-main strong{font:700 18px/1.2 var(--serif);color:var(--navy);margin:3px 0}
+.future-main>span{font-size:11px;color:var(--muted)}
+.future-details{padding:0 58px 15px 96px;animation:event-reveal .22s ease both}
+.future-details p{margin:0 0 8px}
+.future-details>span{font-size:11px;color:#657180}
+@keyframes event-reveal{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){
+ .brand-name,.brand-second{font-size:17px}.brand-second{gap:7px}.brand-rule{width:25px}.brand-words small{font-size:7px;letter-spacing:.14em}
+ .event-summary{grid-template-columns:1fr 20px;gap:5px 10px;padding:14px}
+ .event-summary .event-time{grid-column:1;font-size:11px}
+ .event-summary .event-info{grid-column:1;grid-row:2}
+ .event-title{font-size:19px}
+ .event-summary .event-arrow{grid-column:2;grid-row:1/3}
+ .event-details{padding:0 14px 16px;border-top:1px solid #edf0f2}
+ .event-detail-meta{grid-template-columns:1fr;gap:9px}
+ .coming-up-section{margin-top:44px;padding-top:28px}
+ .coming-up-heading{align-items:flex-start;flex-direction:column;gap:12px}
+ .future-event summary{grid-template-columns:49px minmax(0,1fr) 18px;gap:11px;padding:12px 8px}
+ .future-date{width:44px;height:48px}
+ .future-main strong{font-size:16px}
+ .future-main small{font-size:8px;letter-spacing:.06em}
+ .future-details{padding:0 15px 14px 68px}
+}
+@media(prefers-reduced-motion:reduce){.event-details,.future-details{animation:none}}

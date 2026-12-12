@@ -20,7 +20,7 @@ $metaDescription = $metaDescription ?? 'Independent local news, community storie
 <div class="topline"><div class="wrap topline-inner"><span>Independent local news for Eastbourne</span><span><?= date('l j F Y') ?></span></div></div>
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="<?= e(site_url()) ?>"><span class="brand-mark">EU</span><span class="brand-words">EASTBOURNE <b>UPDATES</b><small>LOCAL NEWS. LOCAL PEOPLE. LOCAL STORIES.</small></span></a>
+    <a class="brand" href="<?= e(site_url()) ?>" aria-label="Eastbourne Updates home"><span class="brand-words"><span class="brand-name">EASTBOURNE</span><span class="brand-second">UPDATES<span class="brand-rule"></span></span><small>INDEPENDENT LOCAL NEWS</small></span></a>
     <button class="menu-toggle" aria-label="Open menu" aria-expanded="false">☰</button>
     <nav class="main-nav">
       <a href="<?= e(site_url()) ?>">Home</a>

@@ -363,3 +363,22 @@ main>.listing-page:last-child{margin-bottom:0}
   main>.article-wrap{padding-top:0}
   main>.article-wrap .breadcrumbs{padding-top:var(--page-top-space)}
 }
+
+
+/* Category page alignment: use the same shared page shell as every other template. */
+main > .content-wrap.listing-page{
+  box-sizing:border-box;
+  width:min(var(--page-width),calc(100% - (var(--page-gutter) * 2)));
+  max-width:var(--page-width);
+  margin:0 auto;
+  padding-top:var(--page-top-space);
+  padding-bottom:var(--page-bottom-space);
+}
+main > .content-wrap.listing-page > .section-heading:first-child{margin-top:0}
+@media(max-width:760px){
+  main > .content-wrap.listing-page{
+    width:calc(100% - 32px);
+    padding-top:var(--page-top-space);
+    padding-bottom:var(--page-bottom-space);
+  }
+}
